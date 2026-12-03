@@ -6,7 +6,7 @@ COPY composer.json composer.lock ./
 COPY src ./src
 RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --classmap-authoritative --ignore-platform-reqs
 
-FROM php:8.4-apache AS runtime
+FROM php:8.6-apache AS runtime
 
 RUN a2enmod headers rewrite \
     && sed -ri 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf \
